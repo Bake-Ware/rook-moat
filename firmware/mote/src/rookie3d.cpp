@@ -363,8 +363,9 @@ void Rookie3D::paint() {
     if (kawaii) { ground = ghost ? 0x2a2850 : lerp(lerp(T.rim, T.s, .35f), 0xffffff, .30f); halo = lerp(ground, 0xffffff, ghost ? .15f : .75f); hk = 1; pool = 0xffffff; pk = ghost ? .10f : .30f; }
     if (comic) { ground = lerp(T.rim, T.o, .86f); halo = lerp(T.rim, T.o, .45f); hk = 1.0f; hr = 250; pk = 0; }
     if (look_ == PIXEL || look_ == N64) { hk *= 1.2f; }
+    if (scene.cut) { ground = halo = pool = 0; hk = pk = 0; }
     bright_ = ((ground >> 16 & 255) * 3 + (ground >> 8 & 255) * 6 + (ground & 255)) > 1500;
-    scene.backdrop(W / 2.0f, 205, hr, halo, hk, foot.x, foot.y, 205, 52, pool, pk, ground, comic);
+    scene.backdrop(W / 2.0f, 205, hr, halo, hk, foot.x, foot.y, 205, 52, pool, pk, ground, comic && !scene.cut);
 }
 
 // ---- his face -----------------------------------------------------------------------------------
@@ -1714,6 +1715,7 @@ void Rookie3D::frame(float dt) {
     if (state_ == EXIT && t_ > 1.85f) set("hidden");
     if (state_ != ENTER && state_ != EXIT) power_ += ((state_ == HIDDEN ? 0.0f : 1.0f) - power_) * sat(dt * 6);
 
+    if (posed) { glx_ = gly_ = 0; look_at_ = blink_at_ = T_ + 9; if (idle_ < 0) idle_at_ = t_ + 9; }
     // where he looks, and blinking
     if (T_ > look_at_) {
         float a = rnd();
@@ -1817,8 +1819,8 @@ void Rookie3D::frame(float dt) {
         scene.sh_y = f.y + 5;
         scene.sh_rx = 132 * up * (site ? .8f : 1);
         scene.sh_ry = 33 * up * (site ? .8f : 1);
-        scene.sh_a = p.p.y < -.2f ? 0 : (look_ == KAWAII ? .22f : look_ == FLAT ? 0 : .85f) * up * power_;
-        if (look_ == FLAT && state_ != ENTER && state_ != EXIT) {   // the long shadow such pictures have
+        scene.sh_a = p.p.y < -.2f ? 0 : (look_ == KAWAII ? .22f : look_ == FLAT ? 0 : .85f) * (scene.cut ? .42f : 1) * up * power_;
+        if (look_ == FLAT && !scene.cut && state_ != ENTER && state_ != EXIT) {   // the long shadow such pictures have
             float y = scene.cy - p.p.y * scene.scale;
             scene.line(f.x + 6, y + 8, f.x + 420, y + 422, 176, rgb(0), .20f, -4.6f);
         }

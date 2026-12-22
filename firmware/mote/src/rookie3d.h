@@ -42,6 +42,9 @@ public:
     // Move him on by dt seconds and lay the picture out; then take its bands from scene.
     void frame(float dt);
     r3::Scene scene;
+    bool posed = false;                                  // for a sprite sheet: no glances, blinks or fidgets of his own
+    void fidget(int n) { idle_ = n; idle_t_ = 0; }      // one of the things he does when idle, 0 to 5
+    void at_time(float t) { t_ = t; T_ = t; }
 
     uint16_t at(float u, float v, uint16_t skin) override;
 

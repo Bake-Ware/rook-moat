@@ -580,7 +580,7 @@ void Scene::raster(const RT& t, int by0, int by1, uint16_t* out, uint16_t* zbuf)
     const int32_t zxi = (int32_t)(zx * 256), nxi = (int32_t)(nxx * 4), nyi = (int32_t)(nyx * 4), aoi = (int32_t)(aox * 256);
     const bool bent = clip && curved;
     for (int y = y0; y <= y1i; y++) {
-        if (cell > 1 && y % cell != (cell >> 1)) continue;
+        if (skip(y)) continue;
         const int vis = clip && !bent ? seen[y] : 255;
         if (!vis) continue;
         const float fy = y + 0.5f;
@@ -678,7 +678,7 @@ void Scene::shape(const Shape& s, int by0, int by1, uint16_t* out, const uint16_
     uint16_t zmin = s.z >= NEAR ? 65535 : (uint16_t)depth16(s.z);
     float ex = s.x1 - s.x0, ey = s.y1 - s.y0, l2 = ex * ex + ey * ey, il = l2 > 1e-6f ? rcp(l2) : 0, rr = rcp(s.r * s.r), iey = fabsf(ey) > 1e-3f ? rcp(ey) : 0, R = s.r + 0.5f, Ri = s.r - 0.5f;
     for (int y = y0; y <= y1; y++) {
-        if (cell > 1 && y % cell != (cell >> 1)) continue;
+        if (skip(y)) continue;
         float fy = y + 0.5f, xa, xb;
         if (s.kind == 2) {
             // the piece of the line near this row
@@ -798,6 +798,54 @@ void Scene::coarse(int y0, int n, uint16_t* out) const {
             if (y != m) memcpy(out + y * W, row, W * 2);
     }
     (void)y0;
+}
+
+int Scene::cutout(int b, uint8_t* rgba) {
+    static uint16_t on_black[W * BH], on_white[W * BH];
+    uint16_t* z = z_[0];
+    const int y0 = b * BH, n = band_rows(b), y1 = y0 + n - 1;
+    memset(on_black, 0, sizeof on_black);
+    memset(z, 0, (size_t)W * n * 2);
+    for (uint16_t e = head_[b]; e != 0xFFFF; e = e_[e].next) raster(rt_[e_[e].i], y0, y1, on_black, z);
+    // The rest is drawn twice, over black and over white: what differs is what can be seen through.
+    for (int i = 0; i < W * n; i++) on_white[i] = z[i] || on_black[i] ? on_black[i] : 0xFFFF;
+    if (sh_a > 0 && sh_rx > 1 && sh_ry > 1)
+        for (int y = y0; y <= y1; y++)
+            for (int x = 0; x < W; x++) {
+                const float dx = (x + 0.5f - sh_x) / sh_rx, dy = (y + 0.5f - sh_y) / sh_ry, f = 1 - dx * dx - dy * dy;
+                uint16_t& o = on_white[(y - y0) * W + x];
+                if (f > 0 && o == 0xFFFF && !z[(y - y0) * W + x]) o = blend(o, 0, (int)(sh_a * 32 * (f > 0.5f ? 1 : f * 2)));
+            }
+    for (uint16_t e = shead_[b]; e != 0xFFFF; e = se_[e].next) { shape(sh_[se_[e].i], y0, y1, on_black, z); shape(sh_[se_[e].i], y0, y1, on_white, z); }
+    if (ascii) {                                              // on a page he needs a body behind his characters: his own colour, in the dark
+        static uint16_t plate[W];
+        if (n > 6) memcpy(plate, on_black + 6 * W, sizeof plate);
+        coarse(y0, n, on_black);
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < W; x++) {
+                const int cx = x < 1 ? 4 : ((x - 1) / 8) * 8 + 5;
+                uint16_t& o = on_black[y * W + x];
+                if (!o && n == BH && z[6 * W + (cx < W ? cx : W - 1)]) o = (uint16_t)(blend(0, plate[cx < W ? cx : W - 1], 11) | 0x0020);
+                on_white[y * W + x] = o ? o : 0xFFFF;
+            }
+    }
+    else if (cell > 1) { coarse(y0, n, on_black); coarse(y0, n, on_white); }
+    const int half = step >> 1, w = W / step;
+    int rows = 0;
+    for (int y = y0; y <= y1; y++) {
+        if (y % step != half || y / step >= H / step) continue;
+        for (int i = 0; i < w; i++) {
+            const uint16_t p = on_black[(y - y0) * W + i * step + half], q = on_white[(y - y0) * W + i * step + half];
+            int r = p >> 11, g = p >> 5 & 63, bl = p & 31, a = 63 - ((q >> 5 & 63) - g);
+            r = (r << 3 | r >> 2), g = (g << 2 | g >> 4), bl = (bl << 3 | bl >> 2);
+            a = a >= 62 ? 255 : a <= 1 ? 0 : a * 255 / 63;
+            if (a && a < 255) { r = r * 255 / a, g = g * 255 / a, bl = bl * 255 / a; }
+            rgba[0] = (uint8_t)(r > 255 ? 255 : r); rgba[1] = (uint8_t)(g > 255 ? 255 : g); rgba[2] = (uint8_t)(bl > 255 ? 255 : bl); rgba[3] = (uint8_t)a;
+            rgba += 4;
+        }
+        rows++;
+    }
+    return rows;
 }
 
 static void mask(uint16_t* out, int y0, int y1, const uint8_t* m, int mx, int my, int mw, int mh, uint16_t c, int a) {

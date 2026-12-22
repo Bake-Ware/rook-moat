@@ -198,6 +198,12 @@ public:
     int band_rows(int b) const { return b == BANDS - 1 ? H - b * BH : BH; }
     // W x band_rows(b) pixels, native byte order. who: 0 or 1, whose depth buffer to use.
     void band(int b, uint16_t* out, int who = 0);
+    // Or cut out, for a page or a sprite sheet: nothing behind him, no ring, no lettering. Every
+    // step-th pixel of the band both ways, as red, green, blue and alpha; W / step to a row. Gives
+    // the rows written. step: 1, 2, 3, 4 or 6. Set cut before the look is painted.
+    bool cut = false;
+    int step = 1;
+    int cutout(int b, uint8_t* rgba);
     int tris() const { return nt_; }
     int verts() const { return ntv_; }
     uint32_t spent[4] = {0, 0, 0, 0};                          // behind, solids, shapes, the rest: summed by who 0
@@ -212,6 +218,7 @@ private:
     void behind(int y0, int y1, uint16_t* out) const;
     void ring(int y0, int y1, uint16_t* out) const;
     void coarse(int y0, int n, uint16_t* out) const;
+    bool skip(int y) const { const int c = cell > 1 ? cell : ascii ? 1 : step; return c > 1 && y % c != (c >> 1); }
     void push(const Shape& s);
     TV* tv_ = nullptr;
     RT* rt_ = nullptr;

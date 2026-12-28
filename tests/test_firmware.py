@@ -3,8 +3,7 @@
 The firmware is built for this machine (firmware/host): rookcore and the remote app exactly as the
 ESP32-S3 build compiles them, with a stand-in board (a text screen, settings in files, two firmware
 slots in files with the bootloader's rollback). It runs as a real process against a real hub over
-the real carrier (Telesthete over WebSocket on loopback). No ESP32 is flashed or emulated here; the
-pull request says so.
+the real carrier (Telesthete over WebSocket on loopback). No ESP32 is flashed or emulated here.
 
 1. Its crypto against Rook's own link vectors (protocol/vectors.json) and Telesthete's frame keys.
 2. Knock, approval, link, heartbeat; the remote's caps and events; the key kept across restarts,
@@ -31,6 +30,7 @@ from rook_hub import Hub
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOST = ROOT / "firmware" / "host"
+VECTORS = pathlib.Path(os.environ["ROOK_CHECKOUT"]) / "protocol" / "vectors.json"      # Rook's own; conftest.py sets it
 LAYOUT = "up,down,left,right,ok,back,home,input,vol+,vol-,power"
 TEXT = "rook-firmware-kind:{kind}\0rook-firmware-version:{version}\0"
 
@@ -65,8 +65,8 @@ def image(version, kind="remote-host", size=100_000):
 # ------------------------------------------------------------------------ 1. the crypto
 
 def test_the_crypto_matches_the_link_vectors_and_telesthete(built):
-    vectors = json.loads((ROOT / "protocol" / "vectors.json").read_text())["link"]
-    got = json.loads(subprocess.run([str(built / "vectors"), "link"], input=(ROOT / "protocol" / "vectors.json").read_text(),
+    vectors = json.loads(VECTORS.read_text())["link"]
+    got = json.loads(subprocess.run([str(built / "vectors"), "link"], input=VECTORS.read_text(),
                                     capture_output=True, text=True, check=True).stdout)
     for want, have in zip(vectors["valid"], got):
         assert have["worker_key"] == want["worker_key"] and have["worker_link_key"] == want["worker_link_key"]

@@ -5,7 +5,7 @@
 // N-th on failing. Nothing may escape save/rename/code, nothing may be left
 // half written, and the lock must be free afterwards (the next call works).
 // And with no big piece of memory free, a change is refused before it is tried.
-//   cd firmware-remote/test && g++ -m32 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -std=gnu++17 \
+//   cd legacy/remote-0.5/test && g++ -m32 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -std=gnu++17 \
 //     -Ihost -I../src -I../.pio/libdeps/bridge/ArduinoJson/src prof_test.cpp ../src/prof.cpp -o /tmp/prof_test \
 //     && ASAN_OPTIONS=detect_leaks=0 /tmp/prof_test
 #include "Arduino.h"

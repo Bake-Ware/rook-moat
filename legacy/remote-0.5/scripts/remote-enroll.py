@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Set up a Rook remote over USB: Wi-Fi, then enroll it with the hub.
 
-    python3 firmware-remote/scripts/remote-enroll.py --hub https://rook.example.com \\
+    python3 legacy/remote-0.5/scripts/remote-enroll.py --hub https://rook.example.com \\
         [--port /dev/ttyACM0 | --http http://192.168.1.50] [--name remote] [--ssid NAME --password PASS]
 
 The Wi-Fi password: --password - asks for it without showing it, and with no

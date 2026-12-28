@@ -2,8 +2,8 @@
 // (firmware/remote) and the host build (firmware/host) both run this, each with its own Board:
 // the screen, the settings store, the firmware slots and Wi-Fi.
 //
-// Caps and events as the 0.5 remote had them (firmware-remote/manifest/remote.yaml on
-// origin/live), same names, arguments and reply fields: remote.state, remote.display,
+// Caps and events as the 0.5 remote had them (legacy/remote-0.5/manifest/remote.yaml),
+// same names, arguments and reply fields: remote.state, remote.display,
 // remote.ask, remote.wait, remote.map, remote.wifi, remote.update; remote.button events.
 // Plus the firmware feed's side (firmware.status, firmware.begin, firmware.write,
 // firmware.finish) and the firmware.ask event (docs/firmware.md).

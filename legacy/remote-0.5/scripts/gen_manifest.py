@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate manifest/{remote,atom}.yaml and write include/{remote,atom}_manifest.h.
 
-    python3 firmware-remote/scripts/gen_manifest.py
+    python3 legacy/remote-0.5/scripts/gen_manifest.py
 
 The header holds the manifest as canonical JSON (spec core-v2 3.2): the
 firmware serves exactly these bytes' object from core.manifests and announces

@@ -1,0 +1,36 @@
+Rook Moat
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+LIBRARIES KEPT IN THIS REPOSITORY
+
+Monocypher 4.0.2
+  firmware/rookcore/third_party/monocypher/
+  Copyright (c) 2017-2023, Loup Vaillant; (c) 2017-2019, Michael Savage; (c) 2017-2023, Fabio Scotoni
+  BSD 2-Clause or CC0 1.0, at your choice: firmware/rookcore/third_party/monocypher/LICENCE.md
+  Source: the 4.0.2 release (github.com/LoupVaillant/Monocypher), unmodified
+
+ArduinoJson 7.4.2
+  firmware/rookcore/third_party/arduinojson/ArduinoJson-v7.4.2.h
+  Copyright (c) 2014-2025, Benoit BLANCHON
+  MIT License: firmware/rookcore/third_party/arduinojson/LICENSE.txt
+  Source: the single-header release, unmodified
+
+LIBRARIES FETCHED WHEN YOU BUILD, NOT KEPT HERE
+
+PlatformIO fetches them, each under its own licence: Adafruit GFX, SSD1306 and ST7735/ST7789; NimBLE-Arduino; the
+Arduino cores for ESP32 and RP2040; and whatever else a platformio.ini names.
+
+PICTURES FROM ELSEWHERE
+
+images/xiao_esp32c3_pinout.jpg, images/xiao_esp32s3.jpg   Seeed Studio XIAO boards
+images/tdongle_s3.webp                                    LilyGO T-Dongle-S3
+images/rp2040_zero.png                                    Waveshare RP2040-Zero
+  From the board pages of the Zephyr Project's documentation (docs.zephyrproject.org), Copyright the Zephyr Project
+  members and individual contributors, licensed under the Apache License, Version 2.0. Only their metadata was removed.
+
+Every other picture is a render, a drawing or a screen capture made for this project.
+
+NAMES
+
+TiVo, onn, Walmart, Wii, DualShock, Bluetooth and the board makers' names are their owners' trademarks, used here only to say
+which part is meant. This project is not affiliated with any of them.

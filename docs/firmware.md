@@ -1,8 +1,11 @@
-# Firmware: the Rook remote and the mote on Rook Core, and the hub's firmware feed
+# The firmware: the remote, the bridge and the motes on Rook Core
 
-Parity brief E1. The live band's ESP32 devices run 0.5 firmware and go dark at the switchover. This is the first of
-them on Rook Core: the ESP32-S3 button remote. Code in `firmware/`, the hub's side in the built-in plugin
-`firmware` (`hub/rook_hub/defaults/firmware`).
+How the firmware in `firmware/` works, board by board, and what has been proven on real devices. The hub's side of updates, the
+plugin `firmware`, is part of [Rook](https://github.com/Bake-Ware/rook) itself.
+
+This was written inside Rook, while its devices moved from Rook 0.5 to Rook Core in December 2026. "0.5" is the firmware before
+that (`legacy/remote-0.5`); `docs/protocol.md`, `docs/link-design.md`, `docs/switchover.md` and marks such as R2, U7 or
+"Needs Bake" are Rook's documents and its open questions.
 
 ## What is where
 
@@ -17,7 +20,7 @@ them on Rook Core: the ESP32-S3 button remote. Code in `firmware/`, the hub's si
 
 ## The remote
 
-Hardware as 0.5's (`firmware-remote/` on origin/live): Seeed XIAO ESP32-S3; I2C SDA GPIO5, SCL GPIO6; a PCF8574 at
+Hardware as 0.5's (`legacy/remote-0.5`): Seeed XIAO ESP32-S3; I2C SDA GPIO5, SCL GPIO6; a PCF8574 at
 0x20 and the free GPIOs 1 2 3 4 7 8 9 43 44 for 11 buttons; an SSD1306 128x32 at 0x3C, held upright (5 columns by 16
 lines).
 
@@ -36,8 +39,7 @@ approval: hub, guid, moniker, signature, hub_key), `hub`, `token`, `trial_s`.
 **The hub it knocks on:** `rook-core`/`hub` (set from the serial console), else the build's `ROOK_HUB`, else the
 address 0.5 enrolled it with (`rook-remote`/`enroll`'s `url`).
 
-**Caps and events, as 0.5's** (same names, arguments and reply fields; `firmware-remote/manifest/remote.yaml` on
-origin/live):
+**Caps and events, as 0.5's** (same names, arguments and reply fields; `legacy/remote-0.5/manifest/remote.yaml`):
 
 | | |
 |---|---|
@@ -69,7 +71,7 @@ be read by whoever answers the address (Needs Bake).
 
 `firmware/bridge/`, kind `remote-onn-xiao-esp32c3`. A Seeed XIAO ESP32-C3 (4 MB flash) with an SSD1306, an IR LED,
 and a bonded onn Google TV remote on Bluetooth: its keys, microphone and find-me are bridged. It is 0.5's bridge
-program (`firmware-remote`, env `bridge`, 0.12.10) with its band client replaced by rookcore (`src/corelink.cpp`).
+program (`legacy/remote-0.5`, env `bridge`, 0.12.10) with its band client replaced by rookcore (`src/corelink.cpp`).
 The menus, profiles, IR, the Wi-Fi manager, the LAN scan and Tetris are as they were. Swarm, 2048 and Towers are left
 out for memory and flash room.
 
@@ -169,7 +171,7 @@ schematic, named in its profile. What differs from the 1.47B:
 | `battery.status` | `{volts, percent, status, usb}`. The board gives no charger signal: `status` is worked out from the voltage and whether a computer is on the USB plug. |
 | `firmware.status`, `firmware.begin`, `firmware.write`, `firmware.finish`; event `firmware.ask` | The firmware feed's side, as the remote's (below): two 6.4 MB slots, a new build on trial until a hub answers. |
 
-**The interface** (`src/ui.cpp`) is the 0.5 remote's look (`firmware-remote/src/ui.cpp` on origin/remote/xiao-s3: the
+**The interface** (`src/ui.cpp`) is the 0.5 remote's look (`legacy/remote-0.5/src/ui.cpp`: the
 bridge's and the gamepad's wide screen) on a colour screen. A status bar: the time (the Wi-Fi network's name until
 the clock is set), a rook for the hub (steady when linked, blinking on its way, struck through and red when not
 there), the Wi-Fi's strength in four bars, a bolt when on power, and the battery filled as far as it is charged. Under
@@ -291,39 +293,6 @@ swap, keep the key), carried by the link. A per-kind `/worker/version` would be 
 by, and the device checks the whole build against the SHA-256 that came with it. The build itself is not signed by
 the hub: plugin code cannot reach the hub's key (Needs Bake).
 
-## From 0.5: one update pushed by the 0.5 hub (designed, not done)
-
-The remote cannot be on both hubs, and only the 0.5 hub can reach it before the flip. So the 0.5 hub pushes the Core
-build just before the flip, and the Core build has its trial window to reach the new hub at the name that moves.
-Nobody touches a remote, and a remote the move fails for goes back to 0.5 by itself.
-
-Before the flip (docs/switchover.md's "Before the flip" as well):
-
-1. Build it for the name that moves, with a window that covers the flip:
-   `cd firmware/remote && ROOK_HUB=https://hub.example.com PLATFORMIO_BUILD_FLAGS=-DROOK_TRIAL_S=1800 pio run`.
-   Version `1.0.0`, above 0.5's `0.8.1`. The image is `.pio/build/remote/firmware.bin`; note its SHA-256.
-2. On the NEW hub: `firmware.add {kind: remote-xiao-esp32s3, path: <that file>}` and
-   `firmware.want {kind: remote-xiao-esp32s3, version: 1.0.0}`, so the feed wants what the remote will run.
-3. On the 0.5 hub: put the file in its firmware folder, `<data>/firmware/rook-remote-<board>-1.0.0.bin`, which it serves
-   at `GET /firmware/<name>` (0.5's remote-update plugin and its `firmware_url` setting).
-4. The remotes' keys are in the copy of the live hub's `workers.json` the sweep uses; nothing to add.
-
-At the flip:
-
-5. Start the sweep (`deploy/move/approve_moved.py ... --watch`).
-6. On the 0.5 hub, for each remote: `remote.update {url: <firmware_url>/firmware/rook-remote-<board>-1.0.0.bin,
-   sha256}`. The remote downloads it from the 0.5 hub, checks it, and restarts into the Core build, on trial. It knocks
-   on `hub.example.com`, which still answers as 0.5 (no Core knock), so it keeps trying.
-7. DNS, as docs/switchover.md says. The remote's next knock reaches the NEW hub: its knock_reply keeps the build, the
-   sweep approves the key, the remote links, and asks the feed, which wants what it runs.
-
-If the flip comes later than the window, the Core build is given up and 0.5 boots, enrolled as it was; push again.
-
-Back, after the flip: DNS back (docs/switchover.md "Rollback"), and on the NEW hub `firmware.add {kind:
-remote-xiao-esp32s3, version: 0.8.1, path: <0.5's build>}` (0.5's build carries no marks, so the version is given)
-then `firmware.want {kind: remote-xiao-esp32s3, version: 0.8.1}`. The remote takes it as any build; 0.5's own trial
-keeps it once it reaches the 0.5 hub, or goes back to Core.
-
 ## Proof, and what is not verified
 
 - Nothing is attached but the Geppetto RP2040 on `/dev/ttyACM0`, which is not an ESP32 and was not
@@ -339,7 +308,7 @@ keeps it once it reaches the 0.5 hub, or goes back to Core.
 - Not run anywhere: Wi-Fi, NVS, the screen, the button scanner, esp_ota and the real bootloader's rollback, TLS, the
   gateway MAC lookup, the 0.5 hub pushing the build, and the timing of a real flip.
 
-## Next (not in this PR)
+## Next
 
 The gamepad node and the ATOM Echo voice mote (the onn remote bridge is done: "The bridge" above). Of the remote's 0.5 caps: `remote.bt`
 (pairing a Bluetooth remote) and voice through it (`remote.voice`; the hub's side is the default plugin

@@ -1,8 +1,8 @@
 # Rook Core firmware
 
 Firmware for devices that are Rook Core workers. Today: the ESP32-S3 button remote, and the mote (a Wi-Fi board
-with a screen; first board: Waveshare ESP32-S3-LCD-1.47B). How it works, the hub's firmware
-feed and the move from 0.5 are in [docs/firmware.md](../docs/firmware.md).
+with a screen; first board: Waveshare ESP32-S3-LCD-1.47B). How it works, and
+what has been tried on real devices, is in [docs/firmware.md](../docs/firmware.md).
 
 ```
 rookcore/    the worker for small devices (C++17): crypto, Telesthete, HTTP/WebSocket, knock/link/heartbeat/calls/events

@@ -2,7 +2,7 @@
 // back-off between failed joining rounds, the quiet window after a key, and the
 // transmit power steps. And a day without the network, simulated: how many
 // rounds the radio is busy for, before and after 0.12.7.
-//   cd firmware-remote/test && g++ -std=gnu++17 -I../src net_test.cpp -o /tmp/net_test && /tmp/net_test
+//   cd legacy/remote-0.5/test && g++ -std=gnu++17 -I../src net_test.cpp -o /tmp/net_test && /tmp/net_test
 #include <stdio.h>
 #include <string>
 #include "netplan.h"

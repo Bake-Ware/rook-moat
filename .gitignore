@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+__pycache__/
+.pytest_cache/
+firmware/host/build/
+secrets.h
+band_secrets.h
+/cases/tivo-remote/out/

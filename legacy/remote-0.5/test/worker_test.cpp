@@ -3,7 +3,7 @@
 // manifest, a "hub" Band on the same band key, signed tickets, and a pretend
 // relay (test/host/) that can lose packets. Allocations over a limit can be
 // made to fail, as they do on a chip whose heap is in pieces.
-//   cd firmware-remote/test && g++ -m32 -std=gnu++17 -O1 -Ihost -I../include -I../lib/rookcore2/src \
+//   cd legacy/remote-0.5/test && g++ -m32 -std=gnu++17 -O1 -Ihost -I../include -I../lib/rookcore2/src \
 //     -I../.pio/libdeps/bridge/ArduinoJson/src worker_test.cpp host/host_net.cpp \
 //     ../lib/rookcore2/src/*.c* -o /tmp/worker_test && /tmp/worker_test
 // Under AddressSanitizer and UBSan: add -g -fsanitize=address,undefined -fno-sanitize-recover=undefined,

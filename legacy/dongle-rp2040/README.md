@@ -24,7 +24,7 @@ The display reports USB connection, not band connectivity.
 ## Build and flash
 
 ```sh
-pio run -d firmware-rp2040
+pio run -d legacy/dongle-rp2040
 ```
 
 Hold BOOT while connecting USB (or hold BOOT and tap RESET), then copy

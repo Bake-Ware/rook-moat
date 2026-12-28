@@ -1,4 +1,4 @@
-// The mote's interface: the Rook remote's look (firmware-remote/src/ui.cpp, the bridge's and
+// The mote's interface: the Rook remote's look (legacy/remote-0.5/src/ui.cpp, the bridge's and
 // the gamepad's wide screen) on a colour screen. A status bar with the clock and pictures for
 // Rook, Wi-Fi and the battery; the remote's four tabs, Devices, Assistant, Games and Settings,
 // with its sliding highlight; Rookie on the Assistant tab; and a card for an update.

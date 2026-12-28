@@ -26,7 +26,7 @@ const int BAR_H = 22, STRIP_Y = MY + BAR_H + 6, STRIP_H = 22;
 // the rook, Wi-Fi and battery in one at the bottom, the strip under the clock, the body between.
 const int R_TOP_Y = 14, R_PILL_H = 20, R_STRIP_Y = 40, R_FOOT = 37;
 
-// The remote's 8x8 pictures (firmware-remote/src/ui.cpp), drawn here two pixels a dot.
+// The remote's 8x8 pictures (legacy/remote-0.5/src/ui.cpp), drawn here two pixels a dot.
 const uint8_t IC_TV[] = {0x7E, 0x81, 0x81, 0x81, 0x81, 0x7E, 0x18, 0x3C};
 const uint8_t IC_GAME[] = {0x00, 0x7E, 0xFF, 0xDB, 0xFF, 0xE7, 0xC3, 0x00};
 const uint8_t IC_CHAT[] = {0x7E, 0x81, 0x81, 0x81, 0x7E, 0x30, 0x20, 0x00};

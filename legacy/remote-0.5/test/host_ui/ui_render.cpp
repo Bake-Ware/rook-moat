@@ -2,7 +2,7 @@
 // layouts: the status screen with a profile's pictures and the last key's box
 // (fresh and plain), "nothing for", no hub, the Devices tab, a profile's
 // options. Built twice: -DROOK_BRIDGE (128x64) and without (the handheld's 32x128):
-//   cd firmware-remote/test/host_ui && G="../../.pio/libdeps/bridge/Adafruit GFX Library" &&
+//   cd legacy/remote-0.5/test/host_ui && G="../../.pio/libdeps/bridge/Adafruit GFX Library" &&
 //   g++ -std=gnu++17 -w -DARDUINO=100 [-DROOK_BRIDGE=1] -include Print.h -I. -I../host -I../../src -I"$G" \
 //     ui_render.cpp ../../src/ui.cpp "$G/Adafruit_GFX.cpp" -o /tmp/render && /tmp/render <dir for the .pbm files>
 #include <stdio.h>

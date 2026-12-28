@@ -1,6 +1,6 @@
 // The Rook bridge on Rook Core: a XIAO ESP32-C3 with a 128x64 OLED and an IR LED, the
 // Bluetooth host of a TV remote (an onn Google TV remote), whose keys, microphone and find-me
-// it makes a Rook remote's. This is the 0.5 bridge firmware (firmware-remote, env bridge,
+// it makes a Rook remote's. This is the 0.5 bridge firmware (legacy/remote-0.5, env bridge,
 // 0.12.10) with its band client replaced by rookcore's Rook Core worker (corelink.h): the
 // menu, the profiles, IR, the Wi-Fi manager, the games and the caps are as they were, and so
 // is everything it keeps in NVS (docs/firmware.md, "The bridge").

@@ -114,8 +114,8 @@ keys and saves the screen's picture through the hub.
 **Proven on the device** (15 December 2026, 0.12.10 to 1.0.1): the same key and six profiles after the flash, the
 bond reconnecting without pairing, link and relink after restarts, the caps above through the hub, `remote.button`
 in the journal, the feed's build kept, and a build that never keeps itself rolled back by the bootloader.
-Infrared was tested later in December 2026, and works. **Not proven:** the glass, voice end to end (the hub's `remote-voice` job named a
-worker that is not on this hub), TV control through the hub's jobs.
+Infrared was tested later in December 2026, and works. So does voice, with our configuration; another setup may need
+additional configuration. **Not proven:** the glass, TV control through the hub's jobs.
 
 ## The mote
 

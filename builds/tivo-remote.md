@@ -1,7 +1,7 @@
 # The TiVo remote housing
 
-A new body for a TiVo Stream 4K remote's circuit board and keys, with a 1.47 inch mote at the lower end. Parts are in the
-[README](../README.md#5-the-tivo-remote-housing), files in [cases/tivo-remote](../cases/tivo-remote).
+A new body for a TiVo Stream 4K remote's circuit board and keys, with a 1.47 inch mote at the lower end. **Not finished yet.**
+Files are in [cases/tivo-remote](../cases/tivo-remote).
 
 <img src="../images/tivo-remote-section.png" width="900" alt="The remote cut lengthwise: keys on top, battery under them, screen board at one end">
 

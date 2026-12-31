@@ -115,32 +115,7 @@ The same firmware on a round touch screen.
 
 State: runs on Rook Core (`firmware/mote`). There is no voice path yet, so its microphone and speaker output are idle.
 
-### 5. The TiVo remote housing
-
-<img src="images/tivo-remote-front.png" width="430" alt="Render of a long remote with the stock TiVo keys and a small screen at the bottom"> <img src="images/tivo-remote-exploded.png" width="260" alt="The same remote taken apart">
-
-A new body for the buttons of a TiVo Stream 4K remote, with room for a mote, a big battery, two microphones and a speaker. The
-renders show an early revision; the files are the latest (2.9). Case files are in [cases/tivo-remote](cases/tivo-remote);
-printing, screws and wiring in [builds/tivo-remote.md](builds/tivo-remote.md).
-
-| Part | Which one | Notes |
-|---|---|---|
-| Donor | TiVo Stream 4K voice remote | Its circuit board and rubber keys |
-| Board | Waveshare ESP32-S3-LCD-1.47B | As in build 3 |
-| Battery | 103395 lithium cell | 10 x 33 x 95 mm |
-| Sound out | GY-PCM5102 audio board, PAM8403 amplifier board, a small speaker | The speaker came out of a Wiimote |
-| Sound in | 2 INMP441 microphone boards | |
-| Infrared | The donor's own IR LED | |
-| Bluetooth link to the donor's keys | Seeed Studio XIAO nRF52840 | Optional |
-| Small parts | 2 S8050 transistors, 1 AO3401 transistor, resistors (1 of 15 ohm, 2 of 1k, 3 of 10k, 1 of 100k), 1 capacitor of 470 uF | For the IR LED and the amplifier's power switch |
-| Screws | 4 M2x7 with nuts and insulating washers, 3 M2x10 self-tapping, 2 M2x16 self-tapping | |
-| Charging | A magnetic USB-C tip | Optional |
-| Filament | 53 g of PLA | About 1 h 50 min on a Bambu X1C |
-
-State: the case is printed and assembled in PLA. The wiring is a plan on paper: **no firmware here drives the sound,
-infrared or keys of this build yet.**
-
-### 6. The wand
+### 5. The wand
 
 <img src="images/wand-front.png" width="430" alt="Render of a pistol-grip remote with a light ring at the nose"> <img src="images/wand-exploded.png" width="330" alt="The wand taken apart">
 
@@ -159,7 +134,7 @@ A pistol-grip remote that points, with a trigger. **Shelved, and never printed.*
 | Fasteners | 17 M2 screws, 16 magnets of 6 x 2 mm | |
 | Filament | About 113 g of PLA | Estimate |
 
-### 7. Older devices
+### 6. Older devices
 
 These ran on Rook 0.4 and 0.5. Their code is in [legacy](legacy) and still builds, but it **does not join a Rook Core hub**
 until somebody ports it.

@@ -35,7 +35,7 @@ What that gets you, and how far along each part is:
 | **A screen on your desk** that shows text from an agent, the hub's state and the battery. | Works |
 | **Updates from the hub.** Give the hub a build once, and every mote of that kind takes it, and goes back by itself if the new one cannot reach the hub. | Works |
 | **Tetris**, on the remote bridge and on the round mote. | Works |
-| **Plain infrared.** The bridge keeps IR codes and sends them itself, so a TV with no network still obeys. | Built. It sends the codes; nobody has yet watched a TV obey it since the move to Rook Core. |
+| **Plain infrared.** The bridge keeps IR codes and sends them itself, so a TV with no network still obeys. | Works |
 | **Hold the button and talk** to your house agent, and read the answer on the screen. | Worked on the earlier 0.5 firmware. The bridge still records and sends the voice; the whole way is not proven on Rook Core yet. It needs a house agent such as [Rookie](https://github.com/Bake-Ware/rookie). |
 | **A game controller as a mote.** A DualShock 4 plugged into an ESP32-S3 plays the part of the remote. | Worked on 0.5, not ported yet |
 | **Push to talk on a cube.** One button, a microphone and a speaker. | Worked on 0.5, not ported yet |
